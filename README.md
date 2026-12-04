@@ -2,7 +2,7 @@
 
 Projeto prático desenvolvido para a disciplina **SSC0513 - Organização e Arquitetura de Computadores** (BSI — ICMC/USP), ministrada pelo Prof. Dr. Eduardo do Valle Simões.
 
-- **Autor:** Artur Rosbar
+- **Autor:** Artur Rossoni Baraldi - NUSP: 16983730
 
 ---
 
