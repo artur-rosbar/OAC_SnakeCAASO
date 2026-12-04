@@ -987,15 +987,15 @@ DesenhaHorizontal:
 ;********************************************************
 ;         DECLARACAO DE VARIAVEIS E STRINGS
 ;********************************************************
-frase: string "CHUPA-FEDERUPA-SOMOS-CAASO"					; Frase-alvo de 26 caracteres que forma o corpo da cobra
-posicaoFrutaInicial: var #1									; Posicao atual da letra (fruta) ativa na tela
-teclaPressionada : var #1									; Ultima direcao valida ('w', 'a', 's' ou 'd')
-pontuacaoAtual : var #1										; Quantidade de letras comidas (0 a 26)
-corAmarela : var #1											; Armazena offset da cor amarela (2816)
-corVermelha : var #1										; Armazena offset da cor vermelha (2304)
-dificuldade : var #1										; Fator base do Delay (80, 50 ou 30)
-caractereCabeca : var #1									; Caractere da cabeca da cobra ('!')
-posicaoCadaLetra : var #27									; Vetor de posicoes: [0] = cabeca, [1..26] = corpo
+frase: string "CHUPA-FEDERUPA-SOMOS-CAASO"			; Frase-alvo de 26 caracteres que forma o corpo da cobra
+posicaoFrutaInicial: var #1					; Posicao atual da letra (fruta) ativa na tela
+teclaPressionada : var #1					; Ultima direcao valida ('w', 'a', 's' ou 'd')
+pontuacaoAtual : var #1						; Quantidade de letras comidas (0 a 26)
+corAmarela : var #1						; Armazena offset da cor amarela (2816)
+corVermelha : var #1						; Armazena offset da cor vermelha (2304)
+dificuldade : var #1						; Fator base do Delay (80, 50 ou 30)
+caractereCabeca : var #1					; Caractere da cabeca da cobra ('!')
+posicaoCadaLetra : var #27					; Vetor de posicoes: [0] = cabeca, [1..26] = corpo
 dificuldadeFrase : string "Selecione uma dificuldade pelo indice"
 ufscar : string "1 - UFSCAR"
 medio : string "2 - MODERADO"
