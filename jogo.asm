@@ -1,3 +1,91 @@
+MenuInicial:
+	LOADN R1, #0
+	LOADN R3, #162
+	LoopPrintDificuldade:
+	LOADN R0, #dificuldadeFrase
+	ADD R0, R0, R1
+	LOADI R2, R0
+	OUTCHAR R2, R3
+	INC R3
+	INC R1
+	LOADN R2, #199
+	CMP R2, R3
+	JNE LoopPrintDificuldade
+	
+	LOADN R1, #0
+	LOADN R3, #282
+	LoopPrintUfscar:
+	LOADN R0, #ufscar
+	ADD R0, R0, R1
+	LOADI R2, R0
+	OUTCHAR R2, R3
+	INC R3
+	INC R1
+	LOADN R2, #292
+	CMP R2, R3
+	JNE LoopPrintUfscar
+	
+	LOADN R1, #0
+	LOADN R3, #362
+	LoopPrintMedio:
+	LOADN R0, #medio
+	ADD R0, R0, R1
+	LOADI R2, R0
+	OUTCHAR R2, R3
+	INC R3
+	INC R1
+	LOADN R2, #374
+	CMP R2, R3
+	JNE LoopPrintMedio
+	
+	LOADN R1, #0
+	LOADN R3, #442
+	LoopPrintDificil:
+	LOADN R0, #dificil
+	ADD R0, R0, R1
+	LOADI R2, R0
+	OUTCHAR R2, R3
+	INC R3
+	INC R1
+	LOADN R2, #453
+	CMP R2, R3
+	JNE LoopPrintDificil
+	
+	LoopSeletorDificuldade:
+	INCHAR R0
+	LOADN R1, #'1'
+	CMP R0, R1
+	JEQ Avancar
+	LOADN R1, #'2'
+	CMP R0, R1
+	JEQ Avancar
+	LOADN R1, #'3'
+	CMP R0, R1
+	JEQ Avancar
+	JMP LoopSeletorDificuldade
+	
+Avancar:
+	LOADN R1, #'1'
+	CMP R0, R1
+	JNE Avancar2
+	LOADN R0, #80
+	STORE dificuldade, R0
+	JEQ IniciarJogo
+	Avancar2:
+	LOADN R1, #'2'
+	CMP R0, R1
+	JNE Avancar3
+	LOADN R0, #50
+	STORE dificuldade, R0
+	JEQ IniciarJogo
+	Avancar3:
+	LOADN R1, #'3'
+	CMP R0, R1
+	LOADN R0, #30
+	STORE dificuldade, R0
+	
+IniciarJogo:
+CALL ApagaTela
 CALL DesenhaBorda
 LOADN R0, #2304
 STORE corVermelha, R0
@@ -29,39 +117,68 @@ LoopJogo:
     LOADN R6, #'w'
     CMP R1, R6
     JNE PuloSeg1
-    CEQ MoveCobraCima
-    JMP PassarMovimentacaoPassiva
+    LOAD R6, pontuacaoAtual
+    LOADN R3, #0
+    CMP R3, R6
+    JEQ TravaCima
+    LOAD R3, teclaPressionada
+    LOADN R6, #'s'
+    CMP R3, R6
+    JEQ Pulo
+    TravaCima:
+    STORE teclaPressionada, R1
+    JMP Pulo
     
     PuloSeg1:
     LOADN R6, #'s'
     CMP R1, R6
     JNE PuloSeg2
-    CEQ MoveCobraBaixo
+    LOAD R6, pontuacaoAtual
+    LOADN R3, #0
+    CMP R3, R6
+    JEQ TravaBaixo
+    LOAD R3, teclaPressionada
+    LOADN R6, #'w'
+    CMP R3, R6
+    JEQ Pulo
+    TravaBaixo:
     STORE teclaPressionada, R1
-    LOAD R7, teclaPressionada
-    JMP PassarMovimentacaoPassiva
+    JMP Pulo
     
     PuloSeg2:
     LOADN R6, #'d'
     CMP R1, R6
     JNE PuloSeg3
-    CEQ MoveCobraDir
+    LOAD R6, pontuacaoAtual
+    LOADN R3, #0
+    CMP R3, R6
+    JEQ TravaDir
+    LOAD R3, teclaPressionada
+    LOADN R6, #'a'
+    CMP R3, R6
+    JEQ Pulo
+    TravaDir:
     STORE teclaPressionada, R1
-    LOAD R7, teclaPressionada
-    JMP PassarMovimentacaoPassiva
+    JMP Pulo
     
     PuloSeg3:
     LOADN R6, #'a'
     CMP R1, R6
     JNE Pulo
-    CEQ MoveCobraEsq
+    LOAD R6, pontuacaoAtual
+    LOADN R3, #0
+    CMP R3, R6
+    JEQ TravaEsq
+    LOAD R3, teclaPressionada
+    LOADN R6, #'d'
+    CMP R3, R6
+    JEQ Pulo
+    TravaEsq:
     STORE teclaPressionada, R1
-    LOAD R7, teclaPressionada
-    JMP PassarMovimentacaoPassiva
+    JMP Pulo
     
-    STORE teclaPressionada, R1
-    LOAD R7, teclaPressionada
     Pulo:
+    
     LOAD R7, teclaPressionada
     LOADN R6, #'w'
     CMP R7, R6
@@ -76,7 +193,6 @@ LoopJogo:
     CMP R7, R6
     CEQ MoveCobraDir
     
-    PassarMovimentacaoPassiva:
     LOADN R6, #1118
     MOD R5, R5, R6
     INC R5
@@ -93,25 +209,6 @@ MoveCobraCima:
     PUSH R2
     PUSH R1
     
-    LOAD R3, pontuacaoAtual
-    LOADN R0, #0
-    CMP R3, R0
-    JEQ IgnorarLimiteMesmoEixo
-    LOADN R0, #posicaoCadaLetra
-    INC R0
-    LOADI R0, R0
-    LOAD R3, posicaoCadaLetra
-    LOADN R2, #40
-    SUB R3, R3, R2    
-    CMP R0, R3
-    JNE IgnorarLimiteMesmoEixo
-    LOADN R1, #'s'
-    STORE teclaPressionada, R1
-    LOAD R7, teclaPressionada
-    JMP FinalMoveCobraCima
-    
-    
-    IgnorarLimiteMesmoEixo:
     CALL AtualizaCorpo
     LOADN R0, #'w'
     CALL ConferirColisao
@@ -370,7 +467,9 @@ SpawnAleatorioLetra:
     PUSH R1
     PUSH R2
     PUSH R3
-    PUSH R5
+    PUSH R4
+    PUSH R6
+    
     LOADN R0, #frase
     LOAD R1, pontuacaoAtual
     ADD R0, R0, R1
@@ -395,9 +494,26 @@ Aleatoriedade:LOADN R2, #1159
     LOADN R2, #39
     CMP R2, R3
     JEQ Aleatoriedade
+    
+    LOAD R4, pontuacaoAtual
+    LOADN R2, #0
+    CMP R4, R2
+    JEQ PularLoopCorpo
+    LOADN R3, #posicaoCadaLetra
+    LoopLoopLoop:
+    DEC R4
+    LOADI R6, R3
+    CMP R6, R1
+    JEQ Aleatoriedade
+    INC R3
+    CMP R2, R4
+    JNE LoopLoopLoop 
+    
+    PularLoopCorpo:
     OUTCHAR R0, R1
     STORE posicaoFrutaInicial, R1
-    POP R5
+    POP R6
+    POP R4
     POP R3
     POP R2
     POP R1
@@ -407,22 +523,22 @@ Aleatoriedade:LOADN R2, #1159
 Delay:
 	PUSH R7
     PUSH R6
-    PUSH R5
+    PUSH R2
     PUSH R4
-    LOAD R5, pontuacaoAtual
-    LOADN R4, #40
-    SUB R4, R4, R5
-    LOADN R5, #60000
+    LOAD R2, pontuacaoAtual
+    LOAD R4, dificuldade
+    SUB R4, R4, R2
+    LOADN R2, #60000
     LOADN R7, #0
     LoopExternoDelay: LOADN R6, #0
     LoopInternoDelay:INC R6
-    CMP R6, R5
+    CMP R6, R2
     JNE LoopInternoDelay
     INC R7
     CMP R7, R4
     JNE LoopExternoDelay
     POP R4
-    POP R5
+    POP R2
     POP R6
     POP R7
     RTS
@@ -433,21 +549,21 @@ AtualizaCorpo:
 	PUSH R2
 	PUSH R3
 	PUSH R4
-	PUSH R5
+	PUSH R6
 	
 	LOADN R4, #0
 	LOADN R0, #26
 	LoopPosicoes:
 	LOADN R1, #posicaoCadaLetra
-	ADD R5, R1, R0 ; Somei 26 no vetor, agora R1 está no final do vetor
+	ADD R6, R1, R0 ; Somei 26 no vetor, agora R1 está no final do vetor
 	DEC R0
 	ADD R2, R1, R0 ; Somei 25 no vetor, agora R2 está na posição anterior ao final
 	LOADI R3, R2
-	STOREI R5, R3
+	STOREI R6, R3
 	CMP R0, R4
 	JNE LoopPosicoes
 	
-	POP R5
+	POP R6
 	POP R4
 	POP R3
 	POP R2
@@ -461,6 +577,7 @@ PrintCorpo:
 	PUSH R2
 	PUSH R3
 	PUSH R4
+	PUSH R6
 
 	LOAD R0, pontuacaoAtual
 	LOADN R1, #0
@@ -477,22 +594,22 @@ PrintCorpo:
 	LOADI R2, R2 ; R2 agora guarda o conteúdo que estava no endereço que guardava
 	LOADI R3, R3 ; R3 agora guarda o conteúdo que estava no endereço que guardava
 	
-	LOADN R5, #6
-	CMP R1, R5
+	LOADN R6, #6
+	CMP R1, R6
 	JLE OutcharCorpo
-	LOADN R5, #13
-	CMP R1, R5
+	LOADN R6, #13
+	CMP R1, R6
 	JGR CompararComCAASO
-	LOAD R5, corVermelha
-	ADD R3, R3, R5
+	LOAD R6, corVermelha
+	ADD R3, R3, R6
 	
 	
 	CompararComCAASO:
-	LOADN R5, #21
-	CMP R1, R5
+	LOADN R6, #21
+	CMP R1, R6
 	JLE OutcharCorpo
-	LOAD R5, corAmarela
-	ADD R3, R3, R5
+	LOAD R6, corAmarela
+	ADD R3, R3, R6
 	
 	OutcharCorpo:
 	INC R1
@@ -511,6 +628,7 @@ PrintCorpo:
 	OUTCHAR R1, R2
 	
 	FinalPrintCorpo:	
+	POP R6
 	POP R4
 	POP R3
 	POP R2
@@ -646,6 +764,28 @@ PintarColisaoCorpo:
 	JMP Fim
 	RTS    
     
+ApagaTela:
+    PUSH R0
+    PUSH R1
+    PUSH R2
+    
+    LOADN R0, #' '
+    LOADN R1, #0
+    LOADN R2, #1200
+    
+    LoopApagarTela:
+    OUTCHAR R0, R1
+    INC R1
+    CMP R1, R2
+    JNE LoopApagarTela
+    
+    
+    
+    POP R2
+    POP R1
+    POP R0
+    RTS
+    
 DesenhaBorda:
     PUSH R0
     PUSH R1
@@ -706,3 +846,7 @@ corVermelha : var #1
 dificuldade : var #1
 caractereCabeca : var #1
 posicaoCadaLetra : var #27
+dificuldadeFrase : string "Selecione uma dificuldade pelo indice"
+ufscar : string "1 - UFSCAR"
+medio : string "2 - MODERADO"
+dificil : string "3 - DIFICIL"
