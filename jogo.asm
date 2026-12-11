@@ -375,7 +375,7 @@ ConferirColisao:
     PUSH R2
     PUSH R3
     PUSH R4
-    PUSH R6
+    PUSH R5
     PUSH R6
     PUSH R7
 	
@@ -580,7 +580,7 @@ SpawnAleatorioLetra:
     LOADN R2, #512					; Adiciona cor verde (512) a letra-fruta
     ADD R0, R1, R2					; R0 = caractere verde pronto para OUTCHAR
     LOAD R1, posicaoFrutaInicial	; Parte da posicao da fruta anterior
-Aleatoriedade:LOADN R2, #1159		; Limite superior abaixo da borda inferior (1160..1199)
+Aleatoriedade:LOADN R2, #1153		; Limite superior abaixo da borda inferior (1160..1199)
     ADD R1, R1, R5					; Soma a semente dinamica R5 (passos acumulados da cobra)
     MOD R1, R1, R2					; Garante posicao candidata no intervalo [0..1158]
     LOADN R2, #40
@@ -603,6 +603,10 @@ Aleatoriedade:LOADN R2, #1159		; Limite superior abaixo da borda inferior (1160.
     CMP R4, R2
     JEQ PularLoopCorpo
     LOADN R3, #posicaoCadaLetra		; Ponteiro para o vetor de posicoes ocupadas pela cobra
+    INC R4
+    LOAD R6, posicaoFrutaInicial
+    CMP R6, R1
+    JEQ Aleatoriedade
     LoopLoopLoop:
     DEC R4
     LOADI R6, R3					; Carrega posicao ocupada por um segmento da cobra
@@ -798,7 +802,7 @@ ColisaoProprioCorpo:
 		CMP R3, R0
 		JEQ ColisaoProprioCorpoFinal ; Se tamanho do corpo == 0, nao ha auto-colisao
 		LOADN R2, #0
-		LoopConferirColisaoCorpoEsq:
+		LoopConferirColisaoCorpoCima:
 		LOADN R4, #posicaoCadaLetra
 		INC R3
 		INC R2
@@ -807,7 +811,7 @@ ColisaoProprioCorpo:
 		CMP R4, R1
 		CEQ PintarColisaoCorpo		; Se futura cabeca == segmento, pinta '@' e finaliza o jogo
 		CMP R3, R0
-		JNE LoopConferirColisaoCorpoEsq
+		JNE LoopConferirColisaoCorpoCima
 		JMP ColisaoProprioCorpoFinal
 		
 	; --- Verifica auto-colisao movendo para a Esquerda ---
@@ -841,7 +845,7 @@ ColisaoProprioCorpo:
 		CMP R3, R0
 		JEQ ColisaoProprioCorpoFinal
 		LOADN R2, #0
-		LoopConferirColisaoCorpoEsq:
+		LoopConferirColisaoCorpoBaixo:
 		LOADN R4, #posicaoCadaLetra
 		INC R3
 		INC R2
@@ -850,7 +854,7 @@ ColisaoProprioCorpo:
 		CMP R4, R1
 		CEQ PintarColisaoCorpo		; Colidiu com o proprio corpo -> Game Over
 		CMP R3, R0
-		JNE LoopConferirColisaoCorpoEsq
+		JNE LoopConferirColisaoCorpoBaixo
 		JMP ColisaoProprioCorpoFinal
 		
 	; --- Verifica auto-colisao movendo para a Direita ---
@@ -862,7 +866,7 @@ ColisaoProprioCorpo:
 		CMP R3, R0
 		JEQ ColisaoProprioCorpoFinal
 		LOADN R2, #0
-		LoopConferirColisaoCorpoEsq:
+		LoopConferirColisaoCorpoDir:
 		LOADN R4, #posicaoCadaLetra
 		INC R3
 		INC R2
@@ -871,7 +875,7 @@ ColisaoProprioCorpo:
 		CMP R4, R1
 		CEQ PintarColisaoCorpo		; Colidiu com o proprio corpo -> Game Over
 		CMP R3, R0
-		JNE LoopConferirColisaoCorpoEsq
+		JNE LoopConferirColisaoCorpoDir
 		JMP ColisaoProprioCorpoFinal
 			
 	ColisaoProprioCorpoFinal:
