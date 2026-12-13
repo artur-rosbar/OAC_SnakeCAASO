@@ -8,7 +8,7 @@ Projeto prático desenvolvido para a disciplina **SSC0513 - Organização e Arqu
 
 ## Vídeo de Apresentação
 
-> **Link do vídeo explicando o projeto:** [INSIRA AQUI O LINK DO YOUTUBE OU GOOGLE DRIVE]
+> **Link do vídeo explicando o projeto:** [https://youtu.be/ueKDy93bvCs]
 
 ---
 
